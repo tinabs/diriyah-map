@@ -9,8 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: "var(--diriyah-white)",
+        foreground: "var(--diriyah-midnight)",
+      },
+      fontFamily: {
+        heading: ["var(--font-heading)", "Plus Jakarta Sans", "sans-serif"],
+        body: ["var(--font-body)", "Inter", "sans-serif"],
+      },
+      borderRadius: {
+        card: "12px",
+        sheet: "24px",
+        pill: "9999px",
       },
     },
   },
