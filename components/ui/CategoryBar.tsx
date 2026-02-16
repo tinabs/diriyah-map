@@ -24,7 +24,7 @@ export default function CategoryBar() {
   if (isDesktop) return null; // Desktop uses sidebar
 
   return (
-    <div className="absolute top-4 left-4 right-16 z-20">
+    <div className="relative">
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
         {categories.map((cat) => {
           const config = CATEGORY_CONFIG[cat];

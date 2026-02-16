@@ -12,7 +12,7 @@ import MarkerCluster from './MarkerCluster';
 import POIDetailPanel from '../ui/POIDetailPanel';
 import BottomSheet from '../ui/BottomSheet';
 import CategoryBar from '../ui/CategoryBar';
-import SearchBar from '../ui/SearchBar';
+import MobileSearchBar from '../ui/MobileSearchBar';
 import ListView from '../ui/ListView';
 import { useIsDesktop } from '@/hooks/useMediaQuery';
 
@@ -20,7 +20,6 @@ function MapContent() {
   const map = useMap();
   const { filteredPOIs, selectedPOI, selectPOI, flyToTarget, clearFlyTo } = useMapStore();
 
-  // Handle fly-to animation
   useEffect(() => {
     if (map && flyToTarget) {
       map.panTo({ lat: flyToTarget.lat, lng: flyToTarget.lng });
@@ -29,14 +28,12 @@ function MapContent() {
     }
   }, [map, flyToTarget, clearFlyTo]);
 
-  // Close panel on map click
   const handleMapClick = useCallback(() => {
     if (selectedPOI) {
       selectPOI(null);
     }
   }, [selectedPOI, selectPOI]);
 
-  // Keyboard handler for Escape
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && selectedPOI) {
@@ -78,9 +75,13 @@ export default function DiriyahMap() {
         <MapContent />
       </APIProvider>
 
-      {/* Mobile: category pills + search */}
-      {!isDesktop && <CategoryBar />}
-      {!isDesktop && <SearchBar />}
+      {/* Mobile: search + filters stacked at top */}
+      {!isDesktop && (
+        <div className="absolute top-0 left-0 right-0 z-20 px-4 pt-3 pb-2 flex flex-col gap-2 bg-[var(--diriyah-white)]/80 backdrop-blur-md">
+          <MobileSearchBar />
+          <CategoryBar />
+        </div>
+      )}
 
       {/* Desktop: detail panel slides in from right */}
       <AnimatePresence>
@@ -88,10 +89,10 @@ export default function DiriyahMap() {
       </AnimatePresence>
 
       {/* Mobile: bottom sheet */}
-      {!isDesktop && selectedPOI && <BottomSheet />}
+      {!isDesktop && <BottomSheet />}
 
       {/* Mobile: list view toggle */}
-      {!isDesktop && <ListView />}
+      {!isDesktop && !selectedPOI && <ListView />}
     </div>
   );
 }
